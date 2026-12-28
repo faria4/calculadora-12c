@@ -58,7 +58,7 @@ body{font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;color:#eee;use
 .key.ent .m i{font-style:normal;display:block}
 .key.ent .b{flex:.9}
 .key.dn{transform:translateY(2px);box-shadow:0 0 0 #000,0 1px 2px rgba(0,0,0,.7);filter:brightness(.82)}
-sub{font-size:.7em;vertical-align:-.25em;line-height:0}sup{font-size:.7em;vertical-align:.45em;line-height:0}
+u{text-decoration:none;border-top:1px solid;line-height:.75;display:inline-block}sub{font-size:.7em;vertical-align:-.25em;line-height:0}sup{font-size:.7em;vertical-align:.45em;line-height:0}
 .br{position:relative;align-self:start;margin-top:calc(-1 * min(1.35cqw,1.6vh));height:min(1.6cqw,1.9vh);border:1px solid var(--gold);border-bottom:0;border-radius:2px 2px 0 0;pointer-events:none;margin-inline:1.5cqw;z-index:1}
 .br span{position:absolute;left:50%;top:0;transform:translate(-50%,-52%);background:#23201e;padding:0 1cqw;font-size:clamp(7px,min(1.9cqw,2.6vh),12px);color:var(--gold);font-weight:700;white-space:nowrap;line-height:1}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10;padding:calc(env(safe-area-inset-top) + 16px) 12px calc(env(safe-area-inset-bottom) + 16px)}
@@ -131,9 +131,9 @@ const $=s=>document.querySelector(s);
 const SKEY='calc12c-v1';
 const KEYS=[
  ['n','n','AMORT','12×'],['i','i','INT','12÷'],['PV','PV','NPV','CF<sub>o</sub>'],['PMT','PMT','RND','CF<sub>j</sub>'],['FV','FV','IRR','N<sub>j</sub>'],['CHS','CHS','','DATE'],['7','7','','BEG'],['8','8','','END'],['9','9','','MEM'],['div','÷','',''],
- ['yx','y<sup>x</sup>','PRICE','√x'],['inv','1/x','YTM','e<sup>x</sup>'],['pctT','%T','SL','LN'],['dpct','Δ%','SOYD','FRAC'],['pct','%','DB','INTG'],['EEX','EEX','','ΔDYS'],['4','4','','D.MY'],['5','5','','M.DY'],['6','6','','x̄<sub>w</sub>'],['mul','×','','x²'],
+ ['yx','y<sup>x</sup>','PRICE','√x'],['inv','1/x','YTM','e<sup>x</sup>'],['pctT','%T','SL','LN'],['dpct','Δ%','SOYD','FRAC'],['pct','%','DB','INTG'],['EEX','EEX','','ΔDYS'],['4','4','','D.MY'],['5','5','','M.DY'],['6','6','','<u>x</u><sub>w</sub>'],['mul','×','','x²'],
  ['RS','R/S','P/R','PSE'],['SST','SST','Σ','BST'],['Rdn','R↓','PRGM','GTO'],['xy','x⇄y','FIN','x≤y'],['CLx','CL<i style="font-style:normal">x</i>','REG','x=0'],['ENTER','ENTER','PREFIX','LST<i style="font-style:normal">x</i>'],['1','1','','x̂,r'],['2','2','','ŷ,r'],['3','3','','n!'],['sub','−','','←'],
- ['ON','ON','',''],['f','f','',''],['g','g','',''],['STO','STO','',''],['RCL','RCL','',''],null,['0','0','','x̄'],['dot','.','','s'],['sigma','Σ+','','Σ−'],['add','+','','']
+ ['ON','ON','',''],['f','f','',''],['g','g','',''],['STO','STO','',''],['RCL','RCL','',''],null,['0','0','','<u>x</u>'],['dot','.','','s'],['sigma','Σ+','','Σ−'],['add','+','','']
 ];
 const FIN=['n','i','PV','PMT','FV'];
 const OPS={add:(a,b)=>a+b,sub:(a,b)=>a-b,mul:(a,b)=>a*b,div:(a,b)=>{if(b===0)E(0);return a/b}};
@@ -146,7 +146,7 @@ function load(){try{const v=JSON.parse(localStorage.getItem(SKEY));return v&&v.s
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
 
 /* ---------- keypad ---------- */
-const strip=h=>h.replace(/<[^>]+>/g,'');
+const strip=h=>h.replace('<u>x</u>','x̄').replace(/<[^>]+>/g,'');
 let h='';
 KEYS.forEach((k,i)=>{
   if(!k)return;
